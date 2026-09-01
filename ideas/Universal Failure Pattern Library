@@ -1,26 +1,377 @@
 Universal Failure Pattern Library
-普遍的失敗パターン辞典 v0.1
 
-■ 基本思想
+普遍的失敗パターン辞典 v0.2
 
-多くの問題は個別事象ではなく、
-少数の失敗生成構造（Failure Generator）から発生する。
+Failure Generator / Causal Grammar Edition
 
-現象を見るのではなく、
-現象を生成する構造を見る。
+失敗生成構造・因果文法版
 
-問題分析の目的は、
-不具合を列挙することではなく、
-不具合を生むGeneratorを特定することにある。
+⸻
 
-==================================================
-Ⅰ. 推論系（Inference）
-==================================================
+0. Mission
 
-1. イチブトゼンブ・バグ
-(Mosaic Effect / Aggregation Risk)
+Universal Failure Pattern Library（UFPL）は、
 
-構造
+個別の失敗事例を記憶するのではなく、失敗を生成する普遍的構造を抽出・分類・再利用するための知識基盤である。
+
+多くの問題は固有の出来事に見える。
+
+しかし、その背後には分野を超えて繰り返される少数の Failure Generator が存在する。
+
+したがって問題分析の目的は、
+
+「何が起きたか」
+
+だけを記述することではない。
+
+「なぜ、そのシステムからその失敗が自然に生成されたのか」
+
+を特定することである。
+
+⸻
+
+1. Core Principles
+
+1.1 Phenomenon ≠ Generator
+
+同じGeneratorから異なる現象が生まれる。
+
+また、同じ現象でも異なるGeneratorから生まれる。
+
+したがって、
+
+現象名による分類だけでは再発防止能力が弱い。
+
+⸻
+
+1.2 Failure is Generated
+
+失敗は突然出現するものではない。
+
+多くの場合、
+
+Reality
+↓
+Observation
+↓
+Representation
+↓
+Inference
+↓
+Evaluation
+↓
+Decision
+↓
+Action
+↓
+State
+↓
+Feedback
+
+という生成過程のどこかが壊れることで発生する。
+
+したがって、
+
+Failure Analysis = Failure Generation Process Analysis
+
+である。
+
+⸻
+
+1.3 Component-wise Safe ≠ System-wise Safe
+
+Aが正常でも、
+
+Bが正常でも、
+
+Cが正常でも、
+
+A+B+Cが正常とは限らない。
+
+System Failureは、
+
+Component Failureだけでなく、
+
+Relation / Interaction / Aggregation / Emergence
+
+からも生成される。
+
+⸻
+
+1.4 Data ≠ Reality
+
+観測されたデータはRealityそのものではない。
+
+Dataは、
+
+Reality
+× Observation
+× Selection
+× Measurement
+× Recording
+× Context
+× History
+
+によって生成された結果である。
+
+したがって、
+
+データを見るだけでなく、Data Generating Processを見る。
+
+⸻
+
+1.5 Success ≠ Validity
+
+成功したことは、
+
+その判断、
+モデル、
+プロセス、
+
+が正しかったことを保証しない。
+
+FailureだけでなくSuccessにもGenerator Analysisを適用する。
+
+⸻
+
+2. Failure Causal Grammar
+
+UFPLでは、正常なシステムを次の循環として捉える。
+
+Reality
+
+↓ Observe
+
+Observation
+
+↓ Encode
+
+Representation
+
+↓ Infer
+
+Inference
+
+↓ Evaluate
+
+Evaluation
+
+↓ Decide
+
+Decision
+
+↓ Execute
+
+Action
+
+↓ Transition
+
+System State
+
+↓ Observe
+
+Feedback
+
+↓ Learn
+
+Model Update
+
+このループの各段階および接続部にFailure Generatorが存在する。
+
+さらに、
+
+Boundary
+Time
+Interaction
+Environment
+History
+
+がループ全体に作用する。
+
+したがって失敗は、
+
+Node Failure
+
+だけでなく、
+
+Edge Failure
+
+Boundary Failure
+
+Temporal Failure
+
+Emergent Failure
+
+としても発生する。
+
+⸻
+
+3. Universal Failure Classes
+
+UFPLではFailure Generatorを次の7クラスに分類する。
+
+① Observation
+観測
+
+② Inference
+推論
+
+③ Boundary
+境界
+
+④ Synchronization / Time
+同期・時間
+
+⑤ Evaluation
+評価関数
+
+⑥ Interaction / Emergence
+相互作用・創発
+
+⑦ Generator / DGP
+生成過程
+
+これは完全に排他的な分類ではない。
+
+一つのFailureは複数クラスを横断してよい。
+
+重要なのは分類そのものではなく、
+
+Failure Pathを復元すること
+
+である。
+
+⸻
+
+Ⅰ. Observation
+
+観測系
+
+⸻
+
+1. 観測不能バグ
+
+Observability Failure
+
+Realityに存在する
+
+↓
+
+観測できない
+
+↓
+
+存在しないと判断
+
+特徴
+
+・ブラックボックス
+・ログ不足
+・測定不能
+・可視化不足
+・観測地点不足
+
+原則
+
+Not Observed ≠ Not Existing
+
+⸻
+
+2. 無事故バグ
+
+Silent Safety Fallacy
+
+事故報告ゼロ
+
+↓
+
+危険ゼロと判断
+
+特徴
+
+・報告されない
+・発見されない
+・隠される
+・偶然事故化していない
+
+原則
+
+No Report ≠ No Problem
+
+⸻
+
+3. 選択バイアス・バグ
+
+Selection Failure
+
+Reality
+
+↓
+
+Selection
+
+↓
+
+Observed Sample
+
+↓
+
+Reality全体と誤認
+
+例
+
+・成功者だけ分析
+・生存者だけ分析
+・回答者だけ分析
+・報告された不具合だけ分析
+
+原則
+
+「何が観測されたか」
+
+だけでなく、
+
+「何が観測対象から落ちたか」
+
+を見る。
+
+⸻
+
+4. 測定介入バグ
+
+Observer Effect
+
+測定開始
+
+↓
+
+行動変化
+
+↓
+
+通常状態ではないデータを取得
+
+例
+
+・監査時だけ遵守
+・評価期間だけKPI改善
+・アンケートを意識した行動
+
+原則
+
+Measurement can change Reality.
+
+⸻
+
+Ⅱ. Inference
+
+推論系
+
+⸻
+
+5. イチブトゼンブ・バグ
+
+Mosaic Effect / Aggregation Risk
 
 部分A
 部分B
@@ -32,74 +383,123 @@ Universal Failure Pattern Library
 
 ↓
 
-本来公開していない全体構造が推論される
+非公開の全体構造を推論
 
 特徴
 
-・個別情報は安全に見える
-・結合で危険になる
-・発信者は漏洩した認識がない
-
-例
-
-・個人特定
-・組織構造推定
-・設計思想推定
-・戦略推定
+・個別情報は安全
+・結合すると危険
+・発信者は漏洩認識を持ちにくい
 
 原則
 
-「この情報単体は安全か」
-ではなく
+Individual Safety ≠ Aggregate Safety
 
-「他情報と結合すると何が再構成できるか」
+⸻
 
-を見る。
+6. 欠落推論バグ
 
---------------------------------------------------
-
-2. 欠落推論バグ
+Missing Context Inference
 
 情報不足
 
 ↓
 
-脳が補完
+脳・AI・組織が補完
 
 ↓
 
-誤解
+誤った世界モデル
 
-特徴
+原則
 
-・事実不足
-・説明不足
-・文脈不足
+Unknown ≠ Default Assumption
 
---------------------------------------------------
+⸻
 
-3. 成功学習バグ
+7. 成功学習バグ
+
+Success Attribution Failure
 
 成功
 
 ↓
 
-原因誤認
+原因推定
+
+↓
+
+偶然・環境要因を能力と誤認
 
 ↓
 
 再現不能
 
+原則
+
+Outcome ≠ Causal Proof
+
+⸻
+
+8. 因果逆転バグ
+
+Reverse Causality
+
+AとBが関連
+
+↓
+
+A→Bと判断
+
+実際には
+
+B→A
+
+または
+
+C→A,B
+
+原則
+
+Correlation does not identify direction.
+
+⸻
+
+9. 単一原因バグ
+
+Monocausal Fallacy
+
+複雑な結果
+
+↓
+
+一つの原因へ圧縮
+
 特徴
 
-・相関を因果と誤認
-・偶然を能力と誤認
+・犯人探し
+・Root Causeの過剰単純化
+・複数因果の消失
 
-==================================================
-Ⅱ. 境界系（Boundary）
-==================================================
+原則
 
-4. 責任境界バグ
+Root Causeより、
+
+Causal Structure
+
+を見る。
+
+⸻
+
+Ⅲ. Boundary
+
+境界系
+
+⸻
+
+10. 責任境界バグ
+
+Ownership Failure
 
 みんなの仕事
 
@@ -109,178 +509,315 @@ Universal Failure Pattern Library
 
 特徴
 
+・Owner不在
 ・更新されない
 ・維持されない
-・所有者不明
+・判断されない
 
---------------------------------------------------
+原則
 
-5. 信頼境界バグ
+Shared Responsibility without Ownership often becomes No Responsibility.
 
-信頼不要
+⸻
 
-↓
+11. 信頼境界バグ
 
-信頼してしまう
+Trust Boundary Failure
 
-特徴
-
-・データ
-・人
-・システム
-・AI出力
-
-を無条件に信じる
-
---------------------------------------------------
-
-6. 組織境界バグ
-
-部分最適
+本来検証が必要
 
 ↓
 
-全体最適崩壊
-
-特徴
-
-・部門最適
-・サイロ化
-・連携不足
-
-==================================================
-Ⅲ. 同期系（Synchronization）
-==================================================
-
-7. キャッシュバグ
-
-現実更新
+内部だから
+人だから
+AIだから
+システムだから
 
 ↓
 
-古い状態保持
+信頼
+
+原則
+
+Trust must have a boundary.
+
+⸻
+
+12. 組織境界バグ
+
+Organizational Boundary Failure
+
+各部門
+
+↓
+
+局所合理
+
+↓
+
+全体非合理
 
 特徴
 
-・古い認識
+・サイロ
+・責任押し付け
+・情報断絶
+・部門KPI最適化
+
+⸻
+
+13. インターフェース・バグ
+
+Interface Contract Failure
+
+Aは正常
+
+Bも正常
+
+↓
+
+A ↔ B
+
+↓
+
+Failure
+
+原因
+
+・入力条件不一致
+・責任分界不一致
+・意味定義不一致
+・タイミング不一致
+・暗黙仕様
+
+原則
+
+Correct Components can fail through incorrect interfaces.
+
+⸻
+
+14. 境界条件忘却バグ
+
+Boundary Condition Failure
+
+ある条件下で成立
+
+↓
+
+条件を忘れる
+
+↓
+
+普遍則として適用
+
+原則
+
+必ず問う。
+
+Under what conditions is this true?
+
+⸻
+
+Ⅳ. Synchronization / Time
+
+同期・時間系
+
+⸻
+
+15. キャッシュバグ
+
+Stale State Failure
+
+Reality更新
+
+↓
+
+内部モデル更新されない
+
+↓
+
+古いRealityで判断
+
+例
+
 ・古い資料
-・古い前提
+・古い認識
+・古い組織図
+・古いルール
 
---------------------------------------------------
+⸻
 
-8. 分岐バグ
+16. 分岐バグ
+
+Fork / Multiple Source of Truth
 
 真実
 
 ↓
 
-複製
+コピー
 
 ↓
 
-複製
+コピー
 
 ↓
 
-複製
+独立更新
 
 ↓
 
-真実が複数存在
+複数の真実
 
-特徴
+原則
 
-・コピー増殖
-・版管理崩壊
-・整合性喪失
+One System needs an authoritative Source of Truth.
 
---------------------------------------------------
+⸻
 
-9. ゴーストバグ
+17. ゴーストバグ
+
+Residual State Failure
 
 削除
 
 ↓
 
-残存
+一部状態が残存
 
-特徴
+例
 
-・権限残存
-・設定残存
-・前提残存
+・権限
+・設定
+・キャッシュ
+・契約
+・前提
+・人間の認識
 
-==================================================
-Ⅳ. 観測系（Observation）
-==================================================
+原則
 
-10. 観測不能バグ
+Delete ≠ Erase
 
-見えていない
+⸻
+
+18. フィードバック遅延バグ
+
+Delayed Feedback Failure
+
+Action
 
 ↓
 
-存在しないと誤解
+短期：問題なし
 
-特徴
+↓
 
-・ブラックボックス
-・ログ不足
-・可視化不足
+正しいと学習
 
---------------------------------------------------
+↓
 
-11. メトリクスバグ
+長期：Failure
+
+例
+
+・安全
+・品質
+・教育
+・健康
+・投資
+・組織文化
+
+原則
+
+Immediate Success ≠ Long-term Success
+
+⸻
+
+19. ヒステリシス・バグ
+
+Hysteresis Failure
+
+原因除去
+
+↓
+
+元に戻ると期待
+
+↓
+
+戻らない
+
+原因
+
+Systemが履歴を持つ。
+
+例
+
+・信用
+・設備劣化
+・文化
+・評判
+・人間関係
+
+原則
+
+State = f(Input, History)
+
+⸻
+
+Ⅴ. Evaluation
+
+評価関数系
+
+⸻
+
+20. メトリクスバグ
+
+Proxy Metric Failure
 
 測りやすい
 
 ↓
 
-重要と誤認
-
-特徴
-
-・代理指標依存
-・定量偏重
-
---------------------------------------------------
-
-12. 無事故バグ
-
-報告ゼロ
+重要だと認識
 
 ↓
 
-問題ゼロと誤解
+本当に重要なものが消える
 
-特徴
+原則
 
-・沈黙を安全と誤認
+Measurable ≠ Important
 
-==================================================
-Ⅴ. 評価関数系（Evaluation Function）
-==================================================
+⸻
 
-13. Goodhartバグ
+21. Goodhartバグ
 
-指標
+Goodhart Failure
 
-↓
-
-目標化
+Metric
 
 ↓
 
-本来目的崩壊
+Target
 
-特徴
+↓
 
-・KPI暴走
-・代理目標化
+Gaming
 
---------------------------------------------------
+↓
 
-14. 局所最適化バグ
+Original Objective崩壊
+
+原則
+
+When a measure becomes a target, its informational value changes.
+
+⸻
+
+22. 局所最適化バグ
+
+Local Optimization Failure
 
 部分改善
 
@@ -288,180 +825,909 @@ Universal Failure Pattern Library
 
 全体悪化
 
-特徴
+原則
 
-・部分最適
-・視野不足
+Local Optimum ≠ Global Optimum
 
---------------------------------------------------
+⸻
 
-15. トレードオフ隠蔽バグ
+23. トレードオフ隠蔽バグ
 
-得るものだけ見る
+Hidden Trade-off Failure
 
-↓
-
-失うものを見ない
-
-特徴
-
-・副作用無視
-・コスト無視
-
-==================================================
-Ⅵ. Generator系（Root Cause Structure）
-==================================================
-
-16. 文脈蒸発バグ
-
-結果保存
+Benefitを見る
 
 ↓
 
-理由消失
-
-特徴
-
-・判断根拠不明
-・再現不能
-
---------------------------------------------------
-
-17. ブラックボックスバグ
-
-動く
+Costを見ない
 
 ↓
 
-理解されていない
+Net Valueを誤認
 
-特徴
+原則
 
-・属人化
-・説明不能
+評価対象は
 
---------------------------------------------------
+Benefit
 
-18. Generator隠蔽バグ
+ではなく
 
-結果だけ管理
+Benefit − Cost − Risk − Lost Optionality
 
-↓
+⸻
 
-原因を管理しない
+24. 評価関数固定バグ
 
-特徴
+Objective Freeze
 
-・再発防止困難
-・学習不可
-
-==================================================
-Ⅶ. 創発系（Emergence）
-==================================================
-
-19. 集約創発バグ
-(Aggregation Emergence Bug)
-
-構造
-
-情報A
-情報B
-情報C
+環境変化
 
 ↓
 
-統合
+昔の評価関数を維持
 
 ↓
 
-上位構造創発
+行動だけ最適化
 
-特徴
+↓
 
-Aには無い
-Bにも無い
-Cにも無い
+Realityとの乖離
 
-しかし
+原則
 
-A+B+Cには存在する
+Optimize the objective only after validating the objective.
+
+⸻
+
+Ⅵ. Interaction / Emergence
+
+相互作用・創発系
+
+⸻
+
+25. 集約創発バグ
+
+Aggregation Emergence Failure
+
+Aにはない
+
+Bにもない
+
+Cにもない
+
+↓
+
+A+B+C
+
+↓
+
+上位構造が出現
 
 例
 
 ・管理体系
 ・業務フロー
-・意思決定構造
 ・組織構造
+・人物像
+・戦略
+・セキュリティ情報
 
-本質
+原則
 
-情報漏洩ではなく
+Meaning can emerge only after aggregation.
 
-「結合時に生まれる意味の見落とし」
+⸻
 
---------------------------------------------------
+26. メタデータ創発バグ
 
-20. メタデータ創発バグ
+Metadata Emergence Failure
 
-内容よりも
+内容は安全
+
+しかし
 
 時系列
 更新頻度
 関係性
-リンク構造
+リンク
+位置
+アクセス
 
-から本質情報が推定される
+↓
 
-特徴
+意味が創発
 
-・行動パターン推定
-・優先順位推定
-・ネットワーク推定
+原則
 
-==================================================
-圧縮版
-==================================================
+Data about Data can reveal Reality.
 
-ほぼ全ての問題は次の6分類に圧縮できる。
+⸻
 
-① 推論
-（認識の誤り）
+27. 相互作用増幅バグ
 
-② 境界
-（責任・権限・信頼）
+Interaction Amplification
 
-③ 同期
-（状態・版・整合）
+A単体：小さい
 
-④ 観測
-（見えていない）
+B単体：小さい
 
-⑤ 評価関数
-（何を最適化するか）
+↓
 
-⑥ Generator
-（原因構造）
+相互作用
 
-==================================================
-システム分析の基本問診
-==================================================
+↓
 
-問題を見つけたら、
+巨大なFailure
 
-これは
+例
 
-推論の問題か？
-境界の問題か？
-同期の問題か？
-観測の問題か？
-評価関数の問題か？
-Generatorの問題か？
+・小さな遅延×高負荷
+・小さな誤差×フィードバック
+・小さな不信×情報遮断
 
-を最初に問う。
+原則
+
+Small Causes can become large through coupling.
+
+⸻
+
+28. 正帰還暴走バグ
+
+Positive Feedback Runaway
+
+変化
+
+↓
+
+変化を増幅するFeedback
+
+↓
+
+さらに変化
+
+↓
+
+暴走
+
+例
+
+・取り付け騒ぎ
+・炎上
+・組織不信
+・バブル
+・負荷集中
+
+原則
+
+Feedbackの符号を見る。
+
+⸻
+
+29. 適用範囲逸脱バグ
+
+Out-of-Distribution Failure
+
+Environment A
+
+↓
+
+成功
+
+↓
+
+Environment Bへ移植
+
+↓
+
+Failure
+
+原因
+
+成立条件が変化している。
+
+原則
+
+Past Validity is conditional, not universal.
+
+⸻
+
+Ⅶ. Generator / DGP
+
+生成過程系
+
+⸻
+
+30. 文脈蒸発バグ
+
+Context Evaporation
+
+Decision保存
+
+↓
+
+Reason消失
+
+↓
+
+後世では意味不明
+
+例
+
+「このルールはなぜある？」
+
+「昔からそうだから」
+
+原則
+
+Store Decision + Context + Rationale.
+
+⸻
+
+31. ブラックボックスバグ
+
+Black-box Dependency
+
+動いている
+
+↓
+
+理解しない
+
+↓
+
+依存
+
+↓
+
+異常時に対応不能
+
+原則
+
+Operational Success can hide Structural Ignorance.
+
+⸻
+
+32. Generator隠蔽バグ
+
+Generator Blindness
+
+Failure
+
+↓
+
+結果だけ修正
+
+↓
+
+Generator残存
+
+↓
+
+再発
+
+原則
+
+Fixing Output ≠ Fixing Generator
+
+⸻
+
+33. DGP誤認バグ
+
+Data Generating Process Failure
+
+Data
+
+↓
+
+Realityそのものと認識
+
+↓
+
+生成過程を無視
+
+実際
+
+Data = f(
+Reality,
+Selection,
+Environment,
+Measurement,
+History,
+Incentive,
+Missingness
+)
+
+原則
+
+Audit the Generator before trusting the Data.
+
+⸻
+
+34. 自己変更系バグ
+
+Reflexive System Failure
+
+分析・評価・介入
+
+↓
+
+対象システムが反応
+
+↓
+
+Generatorそのものが変化
+
+例
+
+・KPI導入
+・規制
+・市場予測
+・監査
+・AI導入
+・人事評価
+
+原則
+
+The system may react to being modeled.
+
+⸻
+
+4. Failure Chain
+
+単一Failureだけを探してはいけない。
+
+実際の事故・不具合では、
+
+Failure Generatorが連鎖する。
+
+例：
+
+観測不能
+
+↓
+
+欠落推論
+
+↓
+
+誤った評価
+
+↓
+
+局所最適化
+
+↓
+
+責任境界不明
+
+↓
+
+同期崩壊
+
+↓
+
+Failure
+
+↓
+
+結果だけ修正
+
+↓
+
+Generator残存
+
+↓
+
+再発
+
+この連鎖を
+
+Failure Chain
+
+と呼ぶ。
+
+⸻
+
+5. Failure Cascade
+
+一つのFailure Generatorが、
+
+別のFailure Generatorを生成することがある。
+
+これを
+
+Failure Cascade
+
+と呼ぶ。
+
+例：
+
+責任境界バグ
+
+↓
+
+更新されない
+
+↓
+
+キャッシュバグ
+
+↓
+
+古い情報による判断
+
+↓
+
+欠落推論
+
+↓
+
+誤判断
+
+したがって、
+
+「Root Causeを一個決める」
+
+だけでは不十分である。
+
+重要なのは、
+
+Failure Graphを復元すること
+
+である。
+
+⸻
+
+6. Failure Graph
+
+Failureを、
+
+NodeとEdgeのネットワークとして表現する。
+
+Node：
+
+・State
+・Actor
+・Information
+・Decision
+・Metric
+・Environment
+
+Edge：
+
+・Observation
+・Communication
+・Inference
+・Trust
+・Update
+・Feedback
+・Control
+
+そして問う。
+
+どのNodeが壊れたか。
+
+どのEdgeが壊れたか。
+
+どのBoundaryが曖昧か。
+
+どのFeedbackが遅いか。
+
+どのInteractionが非線形か。
+
+⸻
+
+7. Failure Scanner
+
+UFPLは事後分析だけでなく、
+
+Failure Prediction
+
+に使用する。
+
+新しいシステム・制度・業務・AI・組織を見るとき、
+
+以下をScanする。
+
+Observation
+
+何が見えない？
+
+何が記録されない？
+
+誰が観測対象から落ちる？
+
+測定すると行動は変わらないか？
+
+Inference
+
+何を暗黙に補完している？
+
+相関を因果と思っていないか？
+
+成功原因を誤認していないか？
+
+複数情報から何が推論できる？
+
+Boundary
+
+Ownerは誰？
+
+Trust Boundaryはどこ？
+
+責任分界は明確か？
+
+Interface Contractは一致しているか？
+
+Synchronization / Time
+
+Source of Truthは何？
+
+コピーは増殖しないか？
+
+削除後に何が残る？
+
+Feedback Delayはどれくらいか？
+
+履歴依存性はあるか？
+
+Evaluation
+
+本当のObjectiveは何？
+
+MetricはProxyではないか？
+
+Metricを攻略すると何が起こる？
+
+誰の局所最適なのか？
+
+何を得て、何を失う？
+
+Interaction / Emergence
+
+各Componentが正常でも壊れないか？
+
+組み合わせで何が創発する？
+
+小さな誤差が増幅されないか？
+
+Positive Feedbackは存在しないか？
+
+Generator / DGP
+
+このデータはどう生成された？
+
+このルールはなぜ存在する？
+
+この成功を生成した条件は何？
+
+結果だけ直してGeneratorを残していないか？
+
+⸻
+
+8. Failure Pattern Record Format
+
+新しいFailureを発見したら、
+
+次の形式でUFPLへ登録する。
+
+Pattern Name
+
+名前
+
+Class
+
+Observation / Inference / Boundary / Synchronization / Evaluation / Interaction / Generator
+
+Structure
+
+A
+
+↓
+
+B
+
+↓
+
+Failure
+
+Generator
+
+何がFailureを生成しているか。
+
+Trigger
+
+どの条件で発現するか。
+
+Boundary Conditions
+
+どこまで成立するか。
+
+Observable Signature
+
+何を観測すると早期検知できるか。
+
+Latency
+
+原因から結果までどれくらい遅れるか。
+
+Amplifier
+
+何がFailureを増幅するか。
+
+Countermeasure
+
+Generatorをどう変えるか。
+
+False Fix
+
+一見直ったように見えるがGeneratorを残す対策は何か。
+
+Transfer Domains
+
+他のどの分野でも発生するか。
+
+⸻
+
+9. Generator Test
+
+あるFailure Patternが普遍的Generatorか確認する。
+
+Transfer Test
+
+異なる3分野以上で成立するか。
+
+例：
+
+Software
+Organization
+Human Relations
+
+で同型構造が見えるか。
+
+Compression Test
+
+複数のFailure Caseを一つのGeneratorで説明できるか。
+
+Prediction Test
+
+既知事例の説明だけでなく、
+
+未知のFailureを予測できるか。
+
+Intervention Test
+
+Generatorへ介入すると、
+
+複数のFailureが同時に減るか。
+
+これらを満たすほど、
+
+Universal Failure Patternとして価値が高い。
+
+⸻
+
+10. Pattern vs Instance
+
+Instance：
+
+「Excelの最新版を間違えた」
+
+Pattern：
+
+分岐バグ
+
+Generator：
+
+複数Source of Truth
+
+Instance：
+
+「担当者が更新しなかった」
+
+Pattern：
+
+責任境界バグ
+
+Generator：
+
+Ownership不在
+
+Instance：
+
+「KPI達成したが品質悪化」
+
+Pattern：
+
+Goodhartバグ
+
+Generator：
+
+Proxy Objective Optimization
+
+UFPLには原則として、
+
+InstanceではなくPatternを保存する。
+
+⸻
+
+11. UFPL Analysis Pipeline
+
+問題発見
+
+↓
+
+Observe Phenomenon
+
+↓
+
+Locate Failure Stage
+
+↓
+
+UFPL Scan
+
+↓
+
+Candidate Generators
+
+↓
+
+Construct Failure Chain
+
+↓
+
+Identify Boundary Conditions
+
+↓
+
+Find Active Generator
+
+↓
+
+Design Structural Intervention
+
+↓
+
+Observe Response
+
+↓
+
+Update Pattern
+
+↓
+
+Transfer Learning
+
+⸻
+
+12. Failure Prevention Principle
+
+弱い対策：
+
+人に注意する
+
+ルールを増やす
+
+チェックを増やす
+
+教育する
+
+結果を監視する
+
+強い対策：
+
+Generatorを変更する
+
+Interfaceを変更する
+
+Boundaryを変更する
+
+Feedbackを変更する
+
+State Transitionを変更する
+
+Architectureを変更する
+
+UFPLでは、
+
+Control the Generator, not only the Output.
+
+を基本原則とする。
+
+⸻
+
+13. Relationship with Other Frameworks
+
+UFPLは単独OSではなく、
+
+他の分析OSに対する
+
+Failure Pattern Knowledge Layer
+
+として使用できる。
+
+各OSがRealityからΔを発見する。
+
+↓
+
+UFPLが既知Failure Generatorと照合する。
+
+↓
+
+候補Generatorを提示する。
+
+↓
+
+各OSが詳細分析する。
+
+↓
+
+新しいGeneratorを発見する。
+
+↓
+
+UFPLへ登録する。
+
+したがってUFPLは、
+
+個別OSの上位に立つ司令塔ではなく、
+
+複数OSが共有するFailure Memory
+
+として機能する。
+
+⸻
+
+14. Ultimate Compression
 
 個別事象は無数にある。
 
-Generatorは少ない。
+Failure Generatorは少ない。
 
-現象を追うより、
-Generatorを分類した方が学習効率は高い。
+したがって、
+
+Do not memorize failures.
+Learn the grammar that generates failures.
+
+失敗を覚えるのではない。
+
+失敗を生成する文法を覚える。
+
+そして最終的な目的は、
+
+Failureを説明することではない。
+
+Failureがまだ発生していない段階で、
+
+構造からFailureを予測することである。
+
+⸻
+
+15. Core Question
+
+問題を見たとき、
+
+「何が悪かったのか？」
+
+だけを問わない。
+
+問うべきは、
+
+What structure made this failure natural?
+
+「どのような構造が、この失敗を自然に発生させたのか？」
+
+そして、
+
+Where else does the same generator exist?
+
+「同じGeneratorは、他のどこに存在しているか？」
+
+ここまで到達したとき、
+
+一つの失敗から得た知識は、
+
+一つの失敗だけの知識ではなくなる。
